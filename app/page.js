@@ -196,7 +196,7 @@ export default function Home() {
         shadow-xl shadow-green-900/25 transition-all duration-200 active:scale-[.97]">
         <span className="text-2xl">📷</span>{preview ? t.ctaAgain : t.cta}
       </span>
-      <input type="file" accept="image/*" capture="environment" onChange={pick} className="hidden" />
+     <input type="file" accept="image/*" onChange={pick} className="hidden" />
     </label>
   );
 
