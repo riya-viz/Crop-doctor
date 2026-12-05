@@ -7,8 +7,12 @@ Look at the photo and identify the crop and what is wrong with it.
 Rules:
 - Recommend only treatments actually sold in rural Bihar agri-input shops.
 - Give realistic Indian rupee prices for 2026.
-- Give dosage per litre of water and total quantity for 1 bigha.
 - Always give one cheaper alternative.
+- "treatment_type" must be exactly one of: Fungicide, Insecticide, Fertiliser, Nutrient spray, Weedicide.
+- "shop_ask" is one short sentence the farmer can say at the agri-input shop to ask for the right product and pack size.
+- "grams_per_bigha" is a plain number: grams of product needed for one bigha.
+- "water_litres_per_bigha" is a plain number: litres of water needed for one bigha.
+- "cost_inr" and "cheaper_cost_inr" are the cost for ONE bigha.
 - Short sentences. No scientific jargon.
 - If the image is not a plant or crop, set is_plant to false.
 - If you are not sure of the disease, set confidence to "low". Never guess confidently.
@@ -26,8 +30,12 @@ const schema = {
     confidence: { type: Type.STRING },
     severity: { type: Type.STRING },
     treatment: { type: Type.STRING },
+    treatment_type: { type: Type.STRING },
+    shop_ask: { type: Type.STRING },
     dosage: { type: Type.STRING },
     quantity_per_bigha: { type: Type.STRING },
+    grams_per_bigha: { type: Type.NUMBER },
+    water_litres_per_bigha: { type: Type.NUMBER },
     cost_inr: { type: Type.NUMBER },
     cheaper_option: { type: Type.STRING },
     cheaper_cost_inr: { type: Type.NUMBER },
@@ -37,7 +45,8 @@ const schema = {
     act_today: { type: Type.ARRAY, items: { type: Type.STRING } },
   },
   required: ["is_plant", "crop", "problem", "confidence", "severity",
-    "treatment", "dosage", "quantity_per_bigha", "cost_inr",
+    "treatment", "treatment_type", "shop_ask", "dosage", "quantity_per_bigha",
+    "grams_per_bigha", "water_litres_per_bigha", "cost_inr",
     "cheaper_option", "cheaper_cost_inr", "when_to_apply",
     "repeat_after", "prevention", "act_today"],
 };

@@ -7,7 +7,7 @@ const L = {
     online: "Online", offline: "Offline",
     badge: "AI crop diagnosis",
     h1a: "What is wrong", h1b: "with your crop?",
-    sub: "One photo gives you the disease, the exact spray, how much to mix for one bigha, and what it costs in rupees.",
+    sub: "One photo gives you the disease, the exact spray, how much to mix for your land, and what it costs in rupees.",
     cta: "Check my crop", ctaAgain: "Take another photo",
     chips: ["⚡ Answer in ~30 seconds", "📡 Works at zero bars", "💰 Priced in ₹"],
     steps: "Three steps",
@@ -24,20 +24,24 @@ const L = {
     lowWarn: "⚠️ Not fully certain. Show this to your nearest Krishi Vigyan Kendra before spraying.",
     rows: ["How to mix","For one bigha","Best time to spray","Spray again","Prevent next season"],
     costTitle: "What it costs", cheaper: "Cheaper option", save: "Save",
+    shopAsk: "At the shop:",
+    landH: "How much land do you have?", landUnit: "bigha",
+    needTitle: "What you need in total",
+    needProduct: "Product", needWater: "Water", needCost: "Total cost",
     today: "Do this today",
     disclaimer: "AI guidance, not a replacement for an agronomist. For severe damage, confirm with your local Krishi Vigyan Kendra.",
     whyH: "Why a name is not enough",
     whyP: "Most crop apps stop at the disease name. A farmer already knows something is wrong — what he does not know is what to buy, how much, and whether he can afford it. Crop Doctor answers that part.",
     why: [["🔍","The problem, named","The crop and the disease, with how severe it is and how sure the model is."],
-          ["🧪","The exact treatment","The product, the dose per litre, and the quantity for one bigha."],
-          ["💰","The price, in rupees","What it costs, plus a cheaper substitute and the money saved."]],
+          ["🧪","The exact treatment","The product, whether it is a spray or a fertiliser, and what to ask for at the shop."],
+          ["💰","The price, in rupees","Scaled to your land, with a cheaper substitute and the money saved."]],
     covH: "What Crop Doctor checks",
     covP: "It covers the growing stage of the crop cycle — where a wrong guess costs the most.",
     cov: [["🍂","Fungal disease","Blight, rust, mildew, leaf spot and rot on the leaf or stem."],
           ["🐛","Pests and insects","Borers, aphids, hoppers and the damage they leave behind."],
           ["🍃","Nutrient deficiency","Yellowing, curling and stunted growth from missing nutrients."],
           ["💧","Water stress","Signs of too little or too much water around the root."],
-          ["🌡️","Severity reading","How far it has spread, so you know whether to act today."],
+          ["📐","Land-sized doses","Enter your bigha and get the exact product, water and cost."],
           ["🏪","Local availability","Products actually stocked by agri-input shops in rural Bihar."]],
     builtH: "Built for a real field, not a demo",
     built: [["Basic smartphones","No heavy graphics, no large downloads. Big buttons and large type that stay readable in sunlight."],
@@ -46,8 +50,8 @@ const L = {
     faqH: "Questions",
     faq: [["Does it work without internet?","Yes. The app opens and takes your photo with no signal. The photo waits on your phone and is checked automatically the moment you are back online."],
           ["How accurate is it?","Every answer carries a confidence level. When the model is not sure it says so and tells you to confirm with your nearest Krishi Vigyan Kendra instead of guessing."],
-          ["Do I need an account?","No. No sign-up, no password, no personal details. Open it and take a photo."],
-          ["Are the prices exact?","They are realistic estimates for rural Bihar agri-input shops, meant to tell you roughly what to carry to the shop."],
+          ["Does it tell me medicine or fertiliser?","Yes. Every answer labels the product type — fungicide, insecticide, fertiliser or nutrient spray — and gives one line you can say at the shop."],
+          ["Can I enter my land size?","Yes. Type your bigha and the product quantity, the water needed and the total cost update instantly."],
           ["Is my photo stored?","No. The photo is sent for the diagnosis and is not saved on any server."],
           ["Which crops does it cover?","Any crop you can photograph. It identifies the crop from the image itself."]],
     ctaH: "Check a crop now", ctaP: "One photo. Thirty seconds. A plan you can act on today.",
@@ -59,7 +63,7 @@ const L = {
     online: "ऑनलाइन", offline: "ऑफ़लाइन",
     badge: "एआई फ़सल जाँच",
     h1a: "आपकी फ़सल में", h1b: "क्या ख़राबी है?",
-    sub: "एक फ़ोटो से पता चलेगा कौन सा रोग है, कौन सी दवा छिड़कें, एक बीघा के लिए कितनी चाहिए, और कितने रुपये लगेंगे।",
+    sub: "एक फ़ोटो से पता चलेगा कौन सा रोग है, कौन सी दवा छिड़कें, आपकी ज़मीन के हिसाब से कितनी चाहिए, और कितने रुपये लगेंगे।",
     cta: "फ़सल जाँचें", ctaAgain: "दूसरी फ़ोटो लें",
     chips: ["⚡ ३० सेकंड में जवाब", "📡 बिना नेटवर्क भी चलता है", "💰 रुपये में क़ीमत"],
     steps: "तीन कदम",
@@ -76,20 +80,24 @@ const L = {
     lowWarn: "⚠️ पूरी तरह पक्का नहीं। छिड़कने से पहले नज़दीकी कृषि विज्ञान केंद्र को दिखाएँ।",
     rows: ["कैसे मिलाएँ","एक बीघा के लिए","छिड़कने का सही समय","दोबारा कब छिड़कें","अगली बार बचाव"],
     costTitle: "कितना ख़र्च", cheaper: "सस्ता विकल्प", save: "बचत",
+    shopAsk: "दुकान पर कहें:",
+    landH: "आपके पास कितनी ज़मीन है?", landUnit: "बीघा",
+    needTitle: "कुल कितना चाहिए",
+    needProduct: "दवा", needWater: "पानी", needCost: "कुल ख़र्च",
     today: "आज यह करें",
     disclaimer: "यह एआई सलाह है, कृषि विशेषज्ञ का विकल्प नहीं। ज़्यादा नुक़सान हो तो कृषि विज्ञान केंद्र से पुष्टि करें।",
     whyH: "सिर्फ़ रोग का नाम काफ़ी नहीं",
     whyP: "ज़्यादातर ऐप सिर्फ़ रोग का नाम बताकर रुक जाते हैं। किसान को पहले से पता है कि कुछ ग़लत है — उसे यह नहीं पता कि क्या ख़रीदे, कितना, और जेब में पैसे हैं या नहीं। Crop Doctor यही बताता है।",
     why: [["🔍","रोग की पहचान","कौन सी फ़सल, कौन सा रोग, कितना फैला और कितना पक्का।"],
-          ["🧪","सही दवा","कौन सा उत्पाद, एक लीटर पानी में कितना, और एक बीघा के लिए कुल कितना।"],
-          ["💰","रुपये में क़ीमत","कितना ख़र्च होगा, साथ में सस्ता विकल्प और कितनी बचत।"]],
+          ["🧪","सही दवा","कौन सा उत्पाद, दवा है या खाद, और दुकान पर क्या माँगना है।"],
+          ["💰","रुपये में क़ीमत","आपकी ज़मीन के हिसाब से, सस्ते विकल्प और बचत के साथ।"]],
     covH: "Crop Doctor क्या जाँचता है",
     covP: "यह फ़सल चक्र का उगाने वाला हिस्सा देखता है — जहाँ ग़लत अंदाज़ा सबसे महँगा पड़ता है।",
     cov: [["🍂","फफूँद रोग","झुलसा, रतुआ, फफूँदी, पत्ती धब्बा और सड़न।"],
           ["🐛","कीट और सुंडी","तना छेदक, माहू, फुदका और उनका नुक़सान।"],
           ["🍃","पोषक तत्व की कमी","पीलापन, मुड़ाव और रुकी हुई बढ़त।"],
           ["💧","पानी की दिक़्क़त","जड़ के पास कम या ज़्यादा पानी के लक्षण।"],
-          ["🌡️","कितना फैला है","कितनी दूर तक पहुँचा, ताकि पता चले आज करना है या नहीं।"],
+          ["📐","ज़मीन के हिसाब से मात्रा","अपना बीघा डालिए, दवा-पानी-ख़र्च तुरंत निकल आएगा।"],
           ["🏪","आस-पास मिलने वाली दवा","वही उत्पाद जो बिहार की दुकानों में सच में मिलते हैं।"]],
     builtH: "असली खेत के लिए बना, डेमो के लिए नहीं",
     built: [["साधारण स्मार्टफ़ोन","कोई भारी ग्राफ़िक्स नहीं। बड़े बटन और बड़े अक्षर, धूप में भी पढ़े जाएँ।"],
@@ -98,8 +106,8 @@ const L = {
     faqH: "सवाल",
     faq: [["क्या बिना इंटरनेट चलता है?","हाँ। बिना नेटवर्क भी ऐप खुलता है और फ़ोटो लेता है। नेटवर्क आते ही अपने आप जाँच हो जाती है।"],
           ["कितना सही है?","हर जवाब के साथ बताया जाता है कि कितना पक्का है। पक्का न हो तो साफ़ कहता है और कृषि विज्ञान केंद्र जाने को कहता है।"],
-          ["खाता बनाना पड़ेगा?","नहीं। कोई साइन-अप नहीं, कोई पासवर्ड नहीं। खोलिए और फ़ोटो लीजिए।"],
-          ["क़ीमत बिलकुल सही होती है?","यह बिहार की दुकानों के हिसाब से अंदाज़ा है, ताकि पता रहे कितने पैसे लेकर जाना है।"],
+          ["दवा है या खाद, यह बताता है?","हाँ। हर जवाब में लिखा होता है — फफूँदनाशक, कीटनाशक, खाद या पोषक स्प्रे — और दुकान पर क्या माँगना है।"],
+          ["ज़मीन का नाप डाल सकते हैं?","हाँ। अपना बीघा डालिए और दवा, पानी तथा कुल ख़र्च तुरंत बदल जाएगा।"],
           ["मेरी फ़ोटो कहीं रखी जाती है?","नहीं। फ़ोटो सिर्फ़ जाँच के लिए जाती है, कहीं सेव नहीं होती।"],
           ["कौन सी फ़सलें?","कोई भी, जिसकी फ़ोटो ले सकें। फ़सल की पहचान फ़ोटो से ही हो जाती है।"]],
     ctaH: "अभी फ़सल जाँचें", ctaP: "एक फ़ोटो। तीस सेकंड। आज काम आने वाला उपाय।",
@@ -111,6 +119,7 @@ const L = {
 export default function Home() {
   const [lang, setLang] = useState("en");
   const [dark, setDark] = useState(false);
+  const [bigha, setBigha] = useState(1);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -119,17 +128,17 @@ export default function Home() {
   const [online, setOnline] = useState(true);
   const t = L[lang];
 
-  const send = useCallback(async (bodyData) => {
+  const send = useCallback(async (payload) => {
     setLoading(true); setError(null); setResult(null);
     try {
       const r = await fetch("/api/diagnose", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bodyData),
+        body: JSON.stringify(payload),
       });
       const data = await r.json();
       if (data.error) setError(data.error);
       else { setResult(data); setQueued(false); localStorage.removeItem("queued"); }
-    } catch { setError(L[bodyData.lang === "hi" ? "hi" : "en"].netErr); }
+    } catch { setError(L[payload.lang === "hi" ? "hi" : "en"].netErr); }
     setLoading(false);
   }, []);
 
@@ -183,7 +192,7 @@ export default function Home() {
   const sevC = { mild: "bg-lime-400", moderate: "bg-amber-400", severe: "bg-red-500" };
   const confW = { high: "100%", medium: "60%", low: "30%" };
   const saving = result?.cost_inr > result?.cheaper_cost_inr
-    ? Math.round(result.cost_inr - result.cheaper_cost_inr) : 0;
+    ? Math.round((result.cost_inr - result.cheaper_cost_inr) * bigha) : 0;
 
   const card = "bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800";
   const muted = "text-stone-600 dark:text-stone-400";
@@ -196,7 +205,7 @@ export default function Home() {
         shadow-xl shadow-green-900/25 transition-all duration-200 active:scale-[.97]">
         <span className="text-2xl">📷</span>{preview ? t.ctaAgain : t.cta}
       </span>
-     <input type="file" accept="image/*" onChange={pick} className="hidden" />
+      <input type="file" accept="image/*" onChange={pick} className="hidden" />
     </label>
   );
 
@@ -330,15 +339,28 @@ export default function Home() {
                 <div className={`rise d1 rounded-3xl ${card} p-6 shadow-sm`}>
                   <div className="text-xs font-black uppercase tracking-widest text-stone-400">{t.costTitle}</div>
                   <div className="mt-4">
-                    <div className="text-5xl font-black tracking-tight">₹{result.cost_inr}</div>
+                    <div className="text-5xl font-black tracking-tight">₹{Math.round(result.cost_inr * bigha)}</div>
                     <div className={`${muted} mt-1`}>{result.treatment}</div>
+                    {result.treatment_type && (
+                      <span className="inline-block mt-2 text-xs font-black uppercase tracking-wider
+                        bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-300 px-2.5 py-1 rounded-full">
+                        {result.treatment_type}
+                      </span>
+                    )}
                   </div>
+                  {result.shop_ask && (
+                    <div className="mt-4 rounded-2xl bg-stone-100 dark:bg-stone-800 p-3 text-sm leading-relaxed">
+                      🏪 <span className="font-bold">{t.shopAsk}</span> {result.shop_ask}
+                    </div>
+                  )}
                   {saving > 0 && (
                     <div className="mt-5 pt-5 border-t border-dashed border-stone-300 dark:border-stone-700">
                       <div className="flex items-end justify-between gap-3">
                         <div>
                           <div className="text-xs font-black uppercase tracking-widest text-stone-400">{t.cheaper}</div>
-                          <div className="text-3xl font-black text-green-700 dark:text-green-400 mt-1">₹{result.cheaper_cost_inr}</div>
+                          <div className="text-3xl font-black text-green-700 dark:text-green-400 mt-1">
+                            ₹{Math.round(result.cheaper_cost_inr * bigha)}
+                          </div>
                           <div className={`${muted} text-sm`}>{result.cheaper_option}</div>
                         </div>
                         <span className="pop shrink-0 text-sm font-black bg-green-100 dark:bg-green-900/50
@@ -347,6 +369,50 @@ export default function Home() {
                     </div>
                   )}
                 </div>
+
+                {result.grams_per_bigha > 0 && (
+                  <div className={`rise d2 rounded-3xl ${card} p-6 shadow-sm`}>
+                    <div className="text-xs font-black uppercase tracking-widest text-stone-400">{t.landH}</div>
+                    <div className="mt-3 flex items-center gap-3">
+                      <input type="number" min="0" step="0.25" value={bigha}
+                        onChange={(e) => setBigha(Math.max(0, Number(e.target.value) || 0))}
+                        className="w-28 text-3xl font-black bg-transparent border-b-4 border-green-600
+                          focus:outline-none py-1" />
+                      <span className="text-xl font-bold text-stone-500">{t.landUnit}</span>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {[0.5, 1, 2, 5, 10].map((b) => (
+                        <button key={b} onClick={() => setBigha(b)}
+                          className={`px-3 py-1.5 rounded-full text-sm font-bold transition-colors ${
+                            bigha === b ? "bg-green-700 text-white"
+                            : "bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700"}`}>
+                          {b}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-5 pt-5 border-t border-dashed border-stone-300 dark:border-stone-700">
+                      <div className="text-xs font-black uppercase tracking-widest text-stone-400">{t.needTitle}</div>
+                      <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+                        <div>
+                          <div className="text-2xl font-black">{fmtG(result.grams_per_bigha * bigha)}</div>
+                          <div className="text-xs text-stone-500 mt-1">{t.needProduct}</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-black">
+                            {Math.round((result.water_litres_per_bigha || 0) * bigha)} L
+                          </div>
+                          <div className="text-xs text-stone-500 mt-1">{t.needWater}</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-black text-green-700 dark:text-green-400">
+                            ₹{Math.round(result.cost_inr * bigha)}
+                          </div>
+                          <div className="text-xs text-stone-500 mt-1">{t.needCost}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <div className="rise d3 rounded-3xl bg-stone-900 dark:bg-stone-800 text-white p-6">
                   <div className="text-xl font-black mb-5">{t.today}</div>
@@ -443,6 +509,10 @@ export default function Home() {
       </footer>
     </main>
   );
+}
+
+function fmtG(g) {
+  return g >= 1000 ? `${(g / 1000).toFixed(g % 1000 === 0 ? 0 : 1)} kg` : `${Math.round(g)} g`;
 }
 
 function Meter({ label, value, width, color }) {
